@@ -1,0 +1,32 @@
+{
+  "name": "kumomi-pass",
+  "version": "1.0.0",
+  "description": "Realistic browser driving game",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tools/test/physics.test.mjs && node tools/test/steer.test.mjs && node tools/test/stability.test.mjs && node tools/test/reproject.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaichen6186-arch/cardrivingrealistic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kaichen6186-arch/cardrivingrealistic/issues"
+  },
+  "homepage": "https://github.com/kaichen6186-arch/cardrivingrealistic#readme",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "type": "module"
+}
