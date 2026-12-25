@@ -20,6 +20,7 @@ It needs WebGL 2 and a dedicated or recent integrated GPU. The game picks a grap
 | B | Look back |
 | M, then Q / E | Manual gears, down / up |
 | L | Headlights |
+| F3 | Show or hide the frame-rate counter (remembered) |
 | P | Photo mode (freecam/drone, time of day, PNG capture) |
 | R | Back to the road |
 | Esc | Pause / leave photo mode |
