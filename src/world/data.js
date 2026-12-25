@@ -37,7 +37,7 @@ export function nearRoad(x, z, out = {}, hint = -1) {
   out.y = y1 + .5 * f * (y2 - y0 + f * (2 * y0 - 5 * y1 + 4 * y2 - y3 + f * (3 * (y1 - y2) + y3 - y0))); out.bank = R.bank[i] * (1 - f) + R.bank[j] * f; out.flags = R.flags[f < .5 ? i : j]; out.kind = out.flags & 3; return out;
 }
 export const roadY = (q, t) => q.y - q.bank * t - .008 * Math.abs(t);
-const q0 = {}; let bumpT;
+const q0 = {};
 /** surface under a tyre. type 0 asphalt, 1 concrete kerb/pavement, 2 gravel, 3 grass, 4 dirt/forest, 5 sand */
 export function ground(x, z, out, hint) {
   if (W.flat) { Object.assign(out, { y: 0, type: 0, s: 0, t: 0, edge: 99, hint: -1 }); return out; }

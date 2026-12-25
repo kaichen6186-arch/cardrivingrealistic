@@ -20,6 +20,7 @@ It needs WebGL 2 and a dedicated or recent integrated GPU. The game picks a grap
 | B | Look back |
 | M, then Q / E | Manual gears, down / up |
 | L | Headlights |
+| F3 | Show or hide the frame-rate counter (remembered) |
 | P | Photo mode (freecam/drone, time of day, PNG capture) |
 | R | Restart the free-drive lap / back to the road |
 | Esc | Pause / leave photo mode |
@@ -34,7 +35,7 @@ Choose **Flat test plane** for a simple lit grid with flat physics and no town, 
 
 ### Free drive and ghost
 
-Free drive starts on the start/finish line. Throttle, brake or actual motion starts the lap timer; complete a forward circuit to finish it. **R** restarts at the line. Your fastest valid lap for each car is saved locally, and a cyan translucent ghost replays that recording on the next attempt. Use **Best-lap ghost → Off** in the menu to hide it. Reverse or incomplete crossings restart the attempt instead of saving a bogus lap.
+Free drive starts on the start/finish line. Throttle, brake or actual motion starts the lap timer; complete a forward circuit to finish it. **R** restarts at the line. Your fastest valid lap for each car is saved locally, and a cyan translucent ghost replays that recording on the next attempt. Use **Settings → Gameplay → Ghost car → Off** to hide it. Reverse or incomplete crossings restart the attempt instead of saving a bogus lap.
 
 ## How it works
 
