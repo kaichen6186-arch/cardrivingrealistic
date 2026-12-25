@@ -1,5 +1,6 @@
 import { W } from '../world/data.js';
-const $ = s => document.querySelector(s); export const fmt = t => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(2).padStart(5, '0')}`; };
+const $ = s => document.querySelector(s); // round to hundredths first, so 59.996 s reads 1:00.00 rather than 0:60.00
+export const fmt = t => { const c = Math.max(0, Math.round(t * 100)), m = Math.floor(c / 6000), s = (c - m * 6000) / 100; return `${m}:${s.toFixed(2).padStart(5, '0')}`; };
 export class Hud {
   constructor() { this.t = $('#tach').getContext('2d'); this.m = $('#map').getContext('2d'); const R = W.road; this.path = new Path2D(); for (let i = 0; i <= R.n; i += 4) { const k = i % R.n; i ? this.path.lineTo(R.x[k], R.z[k]) : this.path.moveTo(R.x[k], R.z[k]); } this.path.closePath(); this.last = {}; this.mt = 0; }
   txt(id, v) { if (this.last[id] !== v) { this.last[id] = v; $(id).textContent = v; } }
