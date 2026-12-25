@@ -4,7 +4,7 @@ import { ground, nearRoad, W, HW, height } from '../world/data.js';
 const V = THREE.Vector3, clamp = (v, a, b) => v < a ? a : v > b ? b : v, sgn = v => v < 0 ? -1 : 1;
 export const DT = 1 / 480;
 const turbo = [[0, 0], [800, 250], [1500, 420], [2200, 590], [3000, 640], [5400, 640], [6300, 570], [7000, 500], [7600, 420], [8200, 0]];
-const base = { cg: .46, wheelI: 1.35, kf: 46000, kr: 52000, cbf: 3300, crf: 5200, cbr: 3600, crr: 5600, arbF: 27000, arbR: 17000, travel: .21, sag: .09, gears: [-3.4, 0, 3.55, 2.24, 1.6, 1.22, .97, .80, .665], final: 3.55, idle: 850, red: 7600, Ie: .17, brakeF: 3900, brakeR: 2300, hand: 3600, cdA: .40, clF: .36, clR: .66, front: .36, cen: 90, grip: 1, tq: turbo, na: 0, cyl: 6, rack: 1 };
+const base = { cg: .46, wheelI: 1.35, kf: 46000, kr: 52000, cbf: 3300, crf: 5200, cbr: 3600, crr: 5600, arbF: 27000, arbR: 17000, travel: .21, sag: .09, gears: [-3.4, 0, 3.55, 2.24, 1.6, 1.22, .97, .80, .665], final: 3.55, idle: 850, red: 7600, Ie: .17, brakeF: 3900, brakeR: 2300, hand: 3600, cdA: .40, clF: .36, clR: .66, front: .36, cen: 90, grip: 1, alphaF: .140, alphaR: .155, tq: turbo, na: 0, cyl: 6, rack: 1 };
 const spec = o => { const s = { ...base, ...o }; s.fz0 = s.mass * 9.81 / 4; s.zr = s.share * s.wb; s.zf = s.zr - s.wb; s.off = s.zf + s.wb / 2; const [hw, zf, zr] = s.box, a = zf + s.off, b = zr + s.off;
   s.hull = [[-hw, a + .1], [hw, a + .1], [-hw - .02, -.9], [hw + .02, -.9], [-hw - .02, .9], [hw + .02, .9], [-hw, b - .06], [hw, b - .06]]; s.half = [hw, a + .08, b - .01]; const g = .16 - s.cg, w = hw - .03;
   s.scrape = [[-.8, g, a + .18], [.8, g, a + .18], [-.8, g, b - .16], [.8, g, b - .16], [-w, g + .01, 0], [w, g + .01, 0], [-.6, s.roof - s.cg, .2], [.6, s.roof - s.cg, .2], [-w, .3, a + .78], [w, .3, a + .78], [-w, .4, b - .56], [w, .4, b - .56]]; return s; };
@@ -54,7 +54,7 @@ export class Car {
     for (const a of [0, 2]) { const l = W4[a], r = W4[a + 1], b = (l.c - r.c) * (a ? S.arbR : S.arbF); if (l.c > 0) l.raw += b; if (r.c > 0) r.raw -= b; }
     let slipMax = 0; for (const w of W4) { if (w.c <= 0) continue; const fz = clamp(w.raw, 0, 30000), n = w.n; w.fz = fz; const c = Math.cos(w.steer), s = Math.sin(w.steer); const fw = T[8].copy(Zb).multiplyScalar(-c).addScaledVector(X, s); fw.addScaledVector(n, -fw.dot(n)).normalize(); const sd = T[9].crossVectors(fw, n).normalize(); const vx = w.vc.dot(fw), vy = w.vc.dot(sd), avx = Math.abs(vx), sf = SURF[w.type]; let mu = sf[0]; if (w.type < 2) mu *= 1 - .27 * this.wet; else mu *= 1 - .12 * this.wet; mu *= S.grip * (1 - .10 * (fz / S.fz0 - 1)); mu = Math.max(mu, .2); 
       const sx = .22 + (w.type > 1 ? .2 : 0), sy = .24 + (w.type > 1 ? .2 : 0), vsx = w.om * w.R - vx; w.k = clamp((w.k + dt / sx * vsx) / (1 + dt / sx * avx), -1.6, 3); w.a = clamp((w.a - dt / sy * vy) / (1 + dt / sy * avx), -1.6, 1.6);
-      const kx = w.k / sf[2], ky = w.a / sf[3], rho = Math.hypot(kx, ky), shape = rho < 1e-5 ? 0 : (sf[4] ? MFL : MF)(rho) / rho; let fx = mu * fz * shape * kx, fy = mu * .985 * fz * shape * ky; const low = clamp(1 - Math.hypot(vx, vy) / 2.5, 0, 1); if (low > 0) { fx = clamp(fx + vsx * 1500 * low, -mu * fz, mu * fz); fy = clamp(fy - vy * 2600 * low, -mu * fz, mu * fz); }
+      const alphaPeak = w.type < 2 ? (w.front ? S.alphaF : S.alphaR) : sf[3], kx = w.k / sf[2], ky = w.a / alphaPeak, rho = Math.hypot(kx, ky), shape = rho < 1e-5 ? 0 : (sf[4] ? MFL : MF)(rho) / rho; let fx = mu * fz * shape * kx, fy = mu * .985 * fz * shape * ky; const low = clamp(1 - Math.hypot(vx, vy) / 2.5, 0, 1); if (low > 0) { fx = clamp(fx + vsx * 1500 * low, -mu * fz, mu * fz); fy = clamp(fy - vy * 2600 * low, -mu * fz, mu * fz); }
       const brk = this.brakeT(w, I, vf, dt), dF = mu * fz * shape / sf[2] * dt / sx * w.R / (1 + dt / sx * avx) + 1500 * low * w.R; const rr = sf[1] * fz * w.R; const den = S.wheelI + dt * w.R * dF; w.om += (drive[w.i] - fx * w.R) / den * dt; const db = (brk + rr) / den * dt; w.om = Math.abs(w.om) < db ? 0 : w.om - sgn(w.om) * db; w.rot += w.om * dt; const rough = w.type > 1 ? .06 * fz * clamp(avx / 6, 0, 1) * sgn(vx) * (w.type === 5 ? 1.8 : 1) : 0;
       w.fx = fx; w.fy = fy; w.rho = rho; w.slip = Math.hypot(vsx, vy) * clamp((rho - .75) * 1.6, 0, 1); slipMax = Math.max(slipMax, w.slip); const f = T[10].copy(n).multiplyScalar(fz).addScaledVector(fw, fx - rough).addScaledVector(sd, fy); F.add(f); M.add(T[11].copy(w.rc).cross(f)); w.contact.copy(this.p).add(w.rc); }
     this.air = air === 4 ? this.air + dt : 0;
@@ -62,8 +62,8 @@ export class Car {
     // yaw damper: without it the rear tyres can oversteer into an immediate spin on
     // an ordinary step steer.  The handbrake deliberately bypasses this stability.
     if (sp > 8 && Math.abs(beta) < .65 && (this.esc || I.hand < .5)) {
-      const ayc = S.grip * (11.4 + .0009 * sp * sp) * (1 - .25 * this.wet), yr = clamp(vf * Math.tan(this.st) / (S.wb + .0036 * vf * vf), -ayc / sp, ayc / sp), err = -yaw - yr;
-      const gain = this.esc ? 8 : 3.4, cap = this.esc ? 5.5 : 2.6, authority = this.esc ? 1 : .72;
+      const ayc = (9.81 * S.grip + (dF + dR) / S.mass) * (1 - .25 * this.wet), yr = clamp(vf * Math.tan(this.st) / (S.wb + .0036 * vf * vf), -ayc / sp, ayc / sp), err = -yaw - yr;
+      const gain = this.esc ? 16 : 3.4, cap = this.esc ? 8 : 2.6, authority = this.esc ? 1 : .72;
       M.addScaledVector(U, clamp(err * gain * S.I.y, -cap * S.I.y, cap * S.I.y) * (.35 + .65 * clamp(Math.abs(err) * 12, 0, 1)) * authority * (1 - .6 * clamp(I.hand, 0, 1)));
       if (!this.esc) M.addScaledVector(U, -yaw * S.I.y * 1.15);
     }
