@@ -223,8 +223,11 @@ out.set(b.subarray(0, 20));
 const dv = new DataView(out.buffer);
 dv.setUint32(12, jb.length, true);
 out.set(jb, 20);
-out.set(B.subarray(0, Blen), 28 + jb.length);
-dv.setUint32(28 + jb.length + 4, Blen, true);
-dv.setUint32(28 + jb.length + 8, 0x004E4942, true);
+// BIN chunk: header (length, type) at 20+jsonLen, data at 28+jsonLen
+const binHdr = 20 + jb.length;
+dv.setUint32(binHdr, Blen, true);
+dv.setUint32(binHdr + 4, 0x004E4942, true);
+out.set(B.subarray(0, Blen), binHdr + 8);
+dv.setUint32(8, out.length, true); // total file length in GLB header
 fs.writeFileSync(OUT, out);
 console.log('wrote', OUT, Math.round(out.length / 1024), 'KB');
