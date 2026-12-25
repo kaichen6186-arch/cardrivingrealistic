@@ -19,11 +19,13 @@ M = {('Body', 'Paint'): (PP, PN, PF)}
 # The source Paint mesh contains interior and deck triangles, so a generic ray/height
 # query is not a reliable rear-surface query.  These smooth profiles describe the
 # new fascia itself; the old tail is removed and this panel sits just behind it.
+# Rear skin of the source body, fitted to rear-facing Paint triangles (tools/rear_fit.py):
+# z = sum c * (x^2)^i * y^j over the listed (i, j) terms.  RMS 1.1 cm, max 3 cm on the skin.
+_RC = [0.537919, 8.949174, -16.404612, 9.312687, 0.246669, -5.912118, 15.060329, -10.949530, 1.344812, -4.114068, 3.519320]
+_RT = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2)]
 def Z(x, y):
-    x = abs(float(x)); y = float(y)
-    if y >= .56:
-        return 2.035 - .095 * (x / .85) ** 2 - .16 * max(0., y - .78)
-    return 2.075 - .065 * (x / .70) ** 2 - .12 * max(0., .48 - y)
+    u = min(float(x) ** 2, 1.32); v = min(max(float(y), .30), 1.0)
+    return sum(c * u ** i * v ** j for c, (i, j) in zip(_RC, _RT))
 parts = []  # (material, P, N, F)
 def add(m, P, F, N=None):
     P = np.array(P, float); F = np.array(F)
