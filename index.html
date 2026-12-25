@@ -46,6 +46,7 @@
     <button type="button" role="tab" data-tab="graphics" aria-selected="true">Graphics</button>
     <button type="button" role="tab" data-tab="gameplay" aria-selected="false">Gameplay</button>
     <button type="button" role="tab" data-tab="display" aria-selected="false">Display</button>
+    <button type="button" role="tab" data-tab="audio" aria-selected="false">Audio</button>
     <button type="button" role="tab" data-tab="testing" aria-selected="false">Testing</button>
     <button type="button" role="tab" data-tab="controls" aria-selected="false">Controls</button>
   </nav>
@@ -53,6 +54,7 @@
     <div class="row"><h2>Graphics quality</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div><p class="hint">Choosing a preset resets the advanced settings below.</p></div>
     <div class="pair"><div class="row"><h2>Render scale</h2><div class="chips" id="c-scale" role="radiogroup" aria-label="Render scale"></div></div><div class="row"><h2>Shadow map</h2><div class="chips" id="c-shadow" role="radiogroup" aria-label="Shadow map size"></div></div></div>
     <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
+    <div class="row"><h2>Grass distance</h2><div class="chips" id="c-grass" role="radiogroup" aria-label="Grass distance"></div><p class="hint">Grass is drawn out to this distance and fades out softly. Changing it reloads the page.</p></div>
     <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
     <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div><p class="hint">Changing any graphics setting reloads the page.</p></div>
   </div>
@@ -63,6 +65,9 @@
   <div class="tab" id="tab-display" hidden>
     <div class="row"><h2>Frame counter</h2><div class="chips" id="c-fps" role="radiogroup" aria-label="Frame counter"></div><p class="hint">Also toggled with F3.</p></div>
     <div class="row"><h2>Adaptive resolution</h2><div class="chips" id="c-adapt" role="radiogroup" aria-label="Adaptive resolution"></div><p class="hint">Lowers the render resolution when the frame rate drops. Off keeps the resolution steady.</p></div>
+  </div>
+  <div class="tab" id="tab-audio" hidden>
+    <div class="row"><h2>Volume</h2><div class="chips" id="c-vol" role="radiogroup" aria-label="Volume"></div><p class="hint">Master volume for the engine, tyres, wind and effects.</p></div>
   </div>
   <div class="tab" id="tab-testing" hidden>
     <div class="row"><h2>Flat test plane</h2><div class="chips" id="c-flat" role="radiogroup" aria-label="Flat test plane"></div><p class="hint">A flat grid for checking the car. Changing this reloads the page.</p></div>
