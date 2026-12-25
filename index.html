@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kumomi Pass</title><meta name="description" content="A realistic driving game set on a Japanese mountain and coast road, running in the browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b3240f'/><path d='M4 24 13 9l5 8 3-4 7 11z' fill='%23fff'/></svg>">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="fade"></div>
+<div id="hud" hidden>
+  <div id="race"><div id="pos"><b>6</b><i>/6</i></div><div id="times"><div id="lap">0:00.00</div><div id="sub"></div></div></div>
+  <canvas id="map" width="440" height="440"></canvas>
+  <div id="dash"><canvas id="tach" width="560" height="560"></canvas><div id="speed">0</div><div id="unit">km/h</div><div id="gear">1</div><div id="aids"><span data-a="abs">ABS</span><span data-a="tc">TC</span><span data-a="esc">ESC</span></div></div>
+  <div id="msg"></div>
+</div>
+<section id="photo-ui" hidden aria-label="Photo mode controls">
+  <div class="photo-head"><b>PHOTO MODE</b><span id="photo-time-value">12:00</span></div>
+  <div class="photo-time"><label for="photo-time">Time of day</label><input id="photo-time" type="range" min="0" max="24" step="0.1" value="12"><label class="photo-rain"><input id="photo-rain" type="checkbox"> Rain</label></div>
+  <div class="photo-actions"><button id="photo-free" aria-pressed="true">Freecam</button><button id="photo-drone" aria-pressed="false">Drone</button><button id="photo-capture">Save PNG</button><button id="photo-exit">Exit</button></div>
+  <p id="photo-help">WASD move · Q/E down/up · drag to look · wheel move · Shift boost</p>
+</section>
+<main id="menu" class="load">
+  <header><h1>Kumomi Pass</h1><p id="tag">10.6 km of mountain and coast road</p></header>
+  <div id="loader"><div id="bar"><i></i></div><p id="ltext">Loading the island</p></div>
+  <section id="setup" hidden>
+    <div class="row"><h2>Time and weather</h2><div class="chips" id="c-sky" role="radiogroup" aria-label="Time and weather"></div></div>
+    <div class="row"><h2>Car</h2><div class="chips" id="c-car" role="radiogroup" aria-label="Car"></div><p id="car-note"></p></div>
+    <div class="row"><h2>Paint</h2><div class="sw" id="c-paint" role="radiogroup" aria-label="Paint"></div></div>
+    <div class="row"><h2>Pattern</h2><div class="chips" id="c-pat" role="radiogroup" aria-label="Paint pattern"></div></div>
+    <div class="row" id="r-acc" hidden><h2>Pattern colour</h2><div class="sw" id="c-acc" role="radiogroup" aria-label="Pattern colour"></div></div>
+    <div class="pair"><div class="row"><h2>Driving aids</h2><div class="chips" id="c-aid" role="radiogroup" aria-label="Driving aids"></div></div>
+    <div class="row"><h2>Graphics</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div></div></div>
+    <div class="go"><button id="b-race" class="p">Race 5 rivals</button><button id="b-free">Free drive</button><button id="b-flat">Flat test plane</button><button id="b-photo">Photo mode</button><button id="b-resume" hidden>Resume</button></div>
+    <dl id="keys"><div><dt>W / S</dt><dd>Accelerate, brake and reverse</dd></div><div><dt>A / D</dt><dd>Steer</dd></div><div><dt>Space</dt><dd>Handbrake</dd></div><div><dt>C</dt><dd>Change camera</dd></div><div><dt>R</dt><dd>Back to the road</dd></div><div><dt>Q / E</dt><dd>Shift by hand (M toggles)</dd></div><div><dt>L</dt><dd>Headlights</dd></div><div><dt>P</dt><dd>Photo mode</dd></div><div><dt>Esc</dt><dd>Pause</dd></div></dl>
+    <p id="pad">Arrow keys and gamepads work too.</p>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
