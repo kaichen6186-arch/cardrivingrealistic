@@ -24,46 +24,53 @@
 <main id="menu" class="load">
   <header><h1>Kumomi Pass</h1><p id="tag">10.6 km of mountain and coast road</p></header>
   <div id="loader"><div id="bar"><i></i></div><p id="ltext">Loading the island</p></div>
-  <section id="setup" hidden>
+  <div id="quick">
     <div class="row"><h2>Time and weather</h2><div class="chips" id="c-sky" role="radiogroup" aria-label="Time and weather"></div></div>
     <div class="row"><h2>Car</h2><div class="chips" id="c-car" role="radiogroup" aria-label="Car"></div><p id="car-note"></p></div>
     <div class="row"><h2>Paint</h2><div class="sw" id="c-paint" role="radiogroup" aria-label="Paint"></div></div>
     <div class="row"><h2>Pattern</h2><div class="chips" id="c-pat" role="radiogroup" aria-label="Paint pattern"></div></div>
     <div class="row" id="r-acc" hidden><h2>Pattern colour</h2><div class="sw" id="c-acc" role="radiogroup" aria-label="Pattern colour"></div></div>
+  </div>
+  <section id="setup" hidden>
     <div class="pair"><div class="row"><h2>Driving aids</h2><div class="chips" id="c-aid" role="radiogroup" aria-label="Driving aids"></div></div></div>
     <div class="go"><button id="b-race" class="p">Race 5 rivals</button><button id="b-free">Free drive</button><button id="b-photo">Photo mode</button><button id="b-psettings">Settings</button></div>
-    <dl id="keys"><div><dt>W / S</dt><dd>Accelerate, brake and reverse</dd></div><div><dt>A / D</dt><dd>Steer</dd></div><div><dt>Space</dt><dd>Handbrake</dd></div><div><dt>C</dt><dd>Change camera</dd></div><div><dt>R</dt><dd>Back to the road</dd></div><div><dt>Q / E</dt><dd>Shift by hand (M toggles)</dd></div><div><dt>L</dt><dd>Headlights</dd></div><div><dt>P</dt><dd>Photo mode</dd></div><div><dt>Esc</dt><dd>Pause</dd></div></dl>
+    <dl><div><dt>W / S</dt><dd>Accelerate, brake and reverse</dd></div><div><dt>A / D</dt><dd>Steer</dd></div><div><dt>Space</dt><dd>Handbrake</dd></div><div><dt>C</dt><dd>Change camera</dd></div><div><dt>R</dt><dd>Back to the road</dd></div><div><dt>Q / E</dt><dd>Shift by hand (M toggles)</dd></div><div><dt>L</dt><dd>Headlights</dd></div><div><dt>P</dt><dd>Photo mode</dd></div><div><dt>Esc</dt><dd>Pause</dd></div></dl>
     <p id="pad">Arrow keys and gamepads work too.</p>
   </section>
   <section id="pause" hidden aria-label="Paused">
-    <h2>Paused</h2>
+    <h2 class="ptitle">Paused</h2>
     <div class="go"><button id="b-resume" class="p">Resume</button><button id="b-pset">Settings</button><button id="b-menu">Main menu</button></div>
-  </section>
-  <section id="settings" hidden aria-label="Settings">
-    <div class="row"><h2>Frame counter</h2><div class="chips" id="c-fps" role="radiogroup" aria-label="Frame counter"></div><p class="hint">Also toggled with F3.</p></div>
-    <div class="row"><h2>Flat test plane</h2><div class="chips" id="c-flat" role="radiogroup" aria-label="Flat test plane"></div><p class="hint">A flat grid for checking the car. Changing this reloads the page.</p></div>
-    <div class="pair"><div class="row"><h2>Damage</h2><div class="chips" id="c-dmg" role="radiogroup" aria-label="Damage"></div><p class="hint">Hard hits cut engine power and pull the car to one side.</p></div>
-    <div class="row"><h2>Ghost car</h2><div class="chips" id="c-ghost" role="radiogroup" aria-label="Ghost car"></div><p class="hint">Shows your best free-drive lap for the selected car.</p></div></div>
-    <div class="row"><h2>Graphics</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div></div>
-    <details id="adv"><summary>Advanced graphics</summary><p class="hint">Changing any of these reloads the page. Choosing a quality preset resets them.</p>
-    <div class="pair"><div class="row"><h2>Render scale</h2><div class="chips" id="c-scale" role="radiogroup" aria-label="Render scale"></div></div><div class="row"><h2>Shadow map</h2><div class="chips" id="c-shadow" role="radiogroup" aria-label="Shadow map size"></div></div></div>
-    <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
-    <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
-    <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div></div></details>
   </section>
 </main>
 <section id="settings" hidden aria-label="Settings">
-  <div class="page-head"><h2>Settings</h2><button id="b-sback">Back</button></div>
-  <div class="row"><h2>Frame counter</h2><div class="chips" id="c-fps" role="radiogroup" aria-label="Frame counter"></div><p class="hint">Also toggled with F3.</p></div>
-  <div class="row"><h2>Flat test plane</h2><div class="chips" id="c-flat" role="radiogroup" aria-label="Flat test plane"></div><p class="hint">A flat grid for checking the car. Changing this reloads the page.</p></div>
-  <div class="pair"><div class="row"><h2>Damage</h2><div class="chips" id="c-dmg" role="radiogroup" aria-label="Damage"></div><p class="hint">Hard hits cut engine power and pull the car to one side.</p></div>
-  <div class="row"><h2>Ghost car</h2><div class="chips" id="c-ghost" role="radiogroup" aria-label="Ghost car"></div><p class="hint">Shows your best free-drive lap for the selected car.</p></div></div>
-  <div class="row"><h2>Graphics</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div></div>
-  <details id="adv"><summary>Advanced graphics</summary><p class="hint">Changing any of these reloads the page. Choosing a quality preset resets them.</p>
-  <div class="pair"><div class="row"><h2>Render scale</h2><div class="chips" id="c-scale" role="radiogroup" aria-label="Render scale"></div></div><div class="row"><h2>Shadow map</h2><div class="chips" id="c-shadow" role="radiogroup" aria-label="Shadow map size"></div></div></div>
-  <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
-  <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
-  <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div></div></details>
+  <div class="page-head"><button id="b-sback">&larr; Back</button><h2>Settings</h2></div>
+  <nav class="tabs" role="tablist" aria-label="Settings sections">
+    <button type="button" role="tab" data-tab="graphics" aria-selected="true">Graphics</button>
+    <button type="button" role="tab" data-tab="gameplay" aria-selected="false">Gameplay</button>
+    <button type="button" role="tab" data-tab="display" aria-selected="false">Display</button>
+    <button type="button" role="tab" data-tab="testing" aria-selected="false">Testing</button>
+    <button type="button" role="tab" data-tab="controls" aria-selected="false">Controls</button>
+  </nav>
+  <div class="tab" id="tab-graphics">
+    <div class="row"><h2>Graphics quality</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div><p class="hint">Choosing a preset resets the advanced settings below.</p></div>
+    <div class="pair"><div class="row"><h2>Render scale</h2><div class="chips" id="c-scale" role="radiogroup" aria-label="Render scale"></div></div><div class="row"><h2>Shadow map</h2><div class="chips" id="c-shadow" role="radiogroup" aria-label="Shadow map size"></div></div></div>
+    <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
+    <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
+    <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div><p class="hint">Changing any graphics setting reloads the page.</p></div>
+  </div>
+  <div class="tab" id="tab-gameplay" hidden>
+    <div class="pair"><div class="row"><h2>Damage</h2><div class="chips" id="c-dmg" role="radiogroup" aria-label="Damage"></div><p class="hint">Hard hits cut engine power and pull the car to one side.</p></div>
+    <div class="row"><h2>Ghost car</h2><div class="chips" id="c-ghost" role="radiogroup" aria-label="Ghost car"></div><p class="hint">Shows your best free-drive lap for the selected car.</p></div></div>
+  </div>
+  <div class="tab" id="tab-display" hidden>
+    <div class="row"><h2>Frame counter</h2><div class="chips" id="c-fps" role="radiogroup" aria-label="Frame counter"></div><p class="hint">Also toggled with F3.</p></div>
+  </div>
+  <div class="tab" id="tab-testing" hidden>
+    <div class="row"><h2>Flat test plane</h2><div class="chips" id="c-flat" role="radiogroup" aria-label="Flat test plane"></div><p class="hint">A flat grid for checking the car. Changing this reloads the page.</p></div>
+  </div>
+  <div class="tab" id="tab-controls" hidden>
+    <dl><div><dt>W / S</dt><dd>Accelerate, brake and reverse</dd></div><div><dt>A / D</dt><dd>Steer</dd></div><div><dt>Space</dt><dd>Handbrake</dd></div><div><dt>C</dt><dd>Change camera</dd></div><div><dt>R</dt><dd>Back to the road</dd></div><div><dt>Q / E</dt><dd>Shift by hand (M toggles)</dd></div><div><dt>L</dt><dd>Headlights</dd></div><div><dt>P</dt><dd>Photo mode</dd></div><div><dt>Esc</dt><dd>Pause</dd></div></dl>
+  </div>
 </section>
 <script type="module" src="/src/main.js"></script>
 </body></html>
