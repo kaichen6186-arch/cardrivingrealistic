@@ -97,8 +97,11 @@ for (const k of wheelNames) {
   const tag = (front ? 'F' : 'R') + side;
   const wheelPrims = prims.filter(p => matName(p) !== 'Caliper_Red');
   const calPrims = prims.filter(p => matName(p) === 'Caliper_Red');
-  const wn = byName[k]; wn.getMesh().listPrimitives().forEach(p => wn.getMesh().removePrimitive(p));
-  for (const p of wheelPrims) wn.getMesh().addPrimitive(p);
+  // the source shares one mesh between mirrored wheels; give each wheel node its own mesh (the right-hand
+  // wheels share the left-hand geometry, which is symmetric, so this is the same tyre and rim)
+  const wn = byName[k], wm = doc.createMesh('Wheel' + tag);
+  for (const p of wheelPrims) wm.addPrimitive(p);
+  wn.setMesh(wm);
   wn.setName('Wheel' + tag);
   wheelInfo[k].node = wn;
   if (calPrims.length) { const cn = mkNode('Caliper' + (front ? 'Front' : 'Rear') + side, calPrims); wheelInfo[k].cal = cn; }
@@ -114,8 +117,12 @@ for (const m of root.listMaterials()) {
 const usedNames = new Set(); for (const m of root.listMaterials()) usedNames.add(m.getName());
 // (Material names only need to exist in the game's table; the loader keys parts by material name.)
 
+// drop meshes no node uses any more (the shared source wheel mesh)
+for (const m of root.listMeshes()) if (!m.listParents().some(q => q.propertyType === 'Node')) m.dispose();
+
 // clear the baked translations on the mesh nodes (geometry already sits in place)
-for (const n of root.listNodes()) if (n.getMesh()) n.setTranslation([0, 0, 0]);
+// and name every mesh after its node: the loader files each part under its mesh name
+for (const n of root.listNodes()) if (n.getMesh()) { n.setTranslation([0, 0, 0]); n.getMesh().setName(n.getName()); }
 
 await io.write(dst, doc);
 console.log('wrote', dst);
