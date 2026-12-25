@@ -6,7 +6,7 @@ A realistic driving game that runs in the browser: four cars, eight paint patter
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # static site in dist/
-npm test           # physics, steering stability, flat-mode and reprojection checks
+npm test           # lap/ghost, physics, steering stability, flat-mode and reprojection checks
 ```
 
 It needs WebGL 2 and a dedicated or recent integrated GPU. The game picks a graphics level for the GPU, then lowers the render resolution if the frame rate drops. The Extreme level adds light bounce, contact shadows, light shafts, denser trees and grass, and supersampling, and is meant for strong desktop graphics cards.
@@ -21,7 +21,7 @@ It needs WebGL 2 and a dedicated or recent integrated GPU. The game picks a grap
 | M, then Q / E | Manual gears, down / up |
 | L | Headlights |
 | P | Photo mode (freecam/drone, time of day, PNG capture) |
-| R | Back to the road |
+| R | Restart the free-drive lap / back to the road |
 | Esc | Pause / leave photo mode |
 
 Gamepads with a standard layout also work: triggers for pedals, left stick to steer, A for the handbrake.
@@ -31,6 +31,10 @@ Gamepads with a standard layout also work: triggers for pedals, left stick to st
 Choose **Photo mode** in the menu or press **P**. Freecam uses WASD, Q/E for height, mouse drag to look, the wheel to move, and Shift to boost. Drone mode orbits the car with A/D, W/S and the wheel. The time-of-day slider changes the lighting preset and sun angle; Rain can be toggled independently. **Save PNG** captures the current view.
 
 Choose **Flat test plane** for a simple lit grid with flat physics and no town, terrain, trees or water. The same mode is available at `?flat=1` (for example, `?flat=1&q=high&sky=day`).
+
+### Free drive and ghost
+
+Free drive starts on the start/finish line. Throttle, brake or actual motion starts the lap timer; complete a forward circuit to finish it. **R** restarts at the line. Your fastest valid lap for each car is saved locally, and a cyan translucent ghost replays that recording on the next attempt. Use **Best-lap ghost → Off** in the menu to hide it. Reverse or incomplete crossings restart the attempt instead of saving a bogus lap.
 
 ## How it works
 

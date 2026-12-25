@@ -36,6 +36,14 @@ Flat grey "programmer" textures and a painted sky are what make browser games lo
 
 The physics runs at a fixed 480 steps per second so it stays stable whatever the frame rate.
 
+### FH6-inspired handling pass
+
+The target is progressive, controllable cornering rather than simply more grip. [Forza Support's wheel-tuning guide](https://support.forza.net/hc/en-us/articles/51642814113427-Forza-Horizon-6-on-Wheel-Advanced-Wheel-Tuning) explains that Normal and Simulation steering differ in their yaw/control assists; it does not publish FH6 tire constants. [OpenEngineering's tire lesson](https://openengineering.ca/race-vehicle-dynamics/modules/m02-tires/l1-slip-angle.html) explains cornering stiffness as the initial lateral-force slope, the peak-slip region, and load sensitivity. The [FH6 platform guide](https://www.forzafire.com/guides/forza-horizon-6-platform-and-handling-tuning-guide) was used only as qualitative context for pressure, camber, anti-roll bars and aero balance.
+
+In `src/car/physics.js`, the asphalt peak grip remains `1.13`, while the front and rear peak-slip targets are `0.140` and `0.155` radians (about `8.0°` and `8.9°`). The earlier front peak sharpens turn-in; the later rear peak makes the exit more progressive. The yaw target now uses actual speed-dependent downforce, and the full stability assist has stronger damping (`gain 16`, `cap 8`) to reduce high-speed step-steer overshoot without removing the passive Sport/Off damping. Combined slip, load transfer and the 480 Hz solver remain intact.
+
+These are game-tuning values informed by vehicle dynamics, **not claimed FH6 internal constants**. The steering, stability and real-map lap regressions check the result rather than assuming that a larger grip number is always better.
+
 ## 3. Assets
 
 | Asset | Licence |
