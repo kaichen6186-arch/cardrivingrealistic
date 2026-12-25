@@ -50,8 +50,20 @@
     <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
     <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
     <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div></div></details>
-    <div class="go"><button id="b-sback">Back</button></div>
   </section>
 </main>
+<section id="settings" hidden aria-label="Settings">
+  <div class="page-head"><h2>Settings</h2><button id="b-sback">Back</button></div>
+  <div class="row"><h2>Frame counter</h2><div class="chips" id="c-fps" role="radiogroup" aria-label="Frame counter"></div><p class="hint">Also toggled with F3.</p></div>
+  <div class="row"><h2>Flat test plane</h2><div class="chips" id="c-flat" role="radiogroup" aria-label="Flat test plane"></div><p class="hint">A flat grid for checking the car. Changing this reloads the page.</p></div>
+  <div class="pair"><div class="row"><h2>Damage</h2><div class="chips" id="c-dmg" role="radiogroup" aria-label="Damage"></div><p class="hint">Hard hits cut engine power and pull the car to one side.</p></div>
+  <div class="row"><h2>Ghost car</h2><div class="chips" id="c-ghost" role="radiogroup" aria-label="Ghost car"></div><p class="hint">Shows your best free-drive lap for the selected car.</p></div></div>
+  <div class="row"><h2>Graphics</h2><div class="chips" id="c-gfx" role="radiogroup" aria-label="Graphics quality"></div></div>
+  <details id="adv"><summary>Advanced graphics</summary><p class="hint">Changing any of these reloads the page. Choosing a quality preset resets them.</p>
+  <div class="pair"><div class="row"><h2>Render scale</h2><div class="chips" id="c-scale" role="radiogroup" aria-label="Render scale"></div></div><div class="row"><h2>Shadow map</h2><div class="chips" id="c-shadow" role="radiogroup" aria-label="Shadow map size"></div></div></div>
+  <div class="pair"><div class="row"><h2>Tree distance</h2><div class="chips" id="c-trees" role="radiogroup" aria-label="Tree distance"></div></div><div class="row"><h2>Reflection cube</h2><div class="chips" id="c-cube" role="radiogroup" aria-label="Reflection cube resolution"></div></div></div>
+  <div class="pair"><div class="row"><h2>Ambient occlusion</h2><div class="chips" id="c-ao" role="radiogroup" aria-label="Ambient occlusion"></div></div><div class="row"><h2>Motion blur</h2><div class="chips" id="c-mb" role="radiogroup" aria-label="Motion blur"></div></div></div>
+  <div class="row"><h2>Texture anisotropy</h2><div class="chips" id="c-aniso" role="radiogroup" aria-label="Texture anisotropy"></div></div></details>
+</section>
 <script type="module" src="/src/main.js"></script>
 </body></html>
