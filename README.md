@@ -22,7 +22,7 @@ It needs WebGL 2 and a dedicated or recent integrated GPU. The game picks a grap
 | L | Headlights |
 | F3 | Show or hide the frame-rate counter (remembered) |
 | P | Photo mode (freecam/drone, time of day, PNG capture) |
-| R | Restart the free-drive lap / back to the road |
+| R | Back to the road |
 | Esc | Pause / leave photo mode |
 
 Gamepads with a standard layout also work: triggers for pedals, left stick to steer, A for the handbrake.
